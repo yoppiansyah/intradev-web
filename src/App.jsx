@@ -28,12 +28,34 @@ const whyChooseUs = [
   { Icon: Headphones, title: '24/7 Support', desc: 'Round-the-clock monitoring and assistance.' },
   { Icon: Lock, title: 'High Security', desc: 'Industry-standard encryption and compliance.' },
 ];
+
 const portfolios = [
-  { title: 'Enterprise ERP System', category: 'Web App', tech: 'React, Node.js' },
-  { title: 'E-Commerce Platform', category: 'Mobile App', tech: 'React Native' },
-  { title: 'ISP Management', category: 'Network', tech: 'Mikrotik, PHP' },
-  { title: 'AI Chatbot Support', category: 'AI', tech: 'Python, OpenAI' },
+  { 
+    title: 'Enterprise ERP System', 
+    category: 'Web App', 
+    tech: 'React, Node.js',
+    image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop'
+  },
+  { 
+    title: 'E-Commerce Platform', 
+    category: 'Mobile App', 
+    tech: 'React Native',
+    image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop'
+  },
+  { 
+    title: 'ISP Management', 
+    category: 'Network', 
+    tech: 'Mikrotik, PHP',
+    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop'
+  },
+  { 
+    title: 'AI Chatbot Support', 
+    category: 'AI', 
+    tech: 'Python, OpenAI',
+    image: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?w=400&h=300&fit=crop'
+  }
 ];
+
 const faqs = [
   { q: 'Apakah INTRADEV melayani perusahaan skala kecil?', a: 'Tentu, kami melayani perusahaan dari skala UMKM hingga Enterprise.' },
   { q: 'Berapa lama waktu pengerjaan sebuah aplikasi?', a: 'Waktu pengerjaan tergantung kompleksitas. Rata-rata 1 hingga 3 bulan.' },
@@ -94,12 +116,7 @@ const Navbar = ({ darkMode, setDarkMode }) => {
           {navLinks.map((link) => (<li key={link}><a href={`#${link.toLowerCase()}`} className="hover:text-accent transition-colors text-gray-700 dark:text-gray-300">{link}</a></li>))}
         </ul>
         <div className="flex items-center space-x-4">
-          <button 
-            onClick={() => setDarkMode(!darkMode)} 
-            className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-accent hover:text-white transition-all text-gray-700 dark:text-gray-300"
-          >
-            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
+          <button onClick={() => setDarkMode(!darkMode)} className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-accent hover:text-white transition-all text-gray-700 dark:text-gray-300">{darkMode ? <Sun size={18} /> : <Moon size={18} />}</button>
           <a href="#contact" className="hidden md:block px-6 py-2 bg-accent text-white rounded-full text-sm font-semibold hover:bg-blue-700 transition-all hover:shadow-lg hover:shadow-accent/50">Get Started</a>
           <button className="md:hidden text-gray-800 dark:text-white" onClick={() => setMobileMenu(!mobileMenu)}>{mobileMenu ? <X /> : <Menu />}</button>
         </div>
@@ -209,8 +226,23 @@ const Portfolio = () => (
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {portfolios.map((p, i) => (
-          <motion.div key={i} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} className="group relative rounded-2xl overflow-hidden h-64 bg-gray-200 dark:bg-gray-700">
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent z-10"></div>
+          <motion.div 
+            key={i} 
+            initial={{ opacity: 0, scale: 0.9 }} 
+            whileInView={{ opacity: 1, scale: 1 }} 
+            viewport={{ once: true }} 
+            className="group relative rounded-2xl overflow-hidden h-64 bg-gray-200 dark:bg-gray-700 shadow-lg hover:shadow-2xl transition-all"
+          >
+            <img 
+              src={p.image} 
+              alt={p.title}
+              className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = `https://via.placeholder.com/400x300/2563eb/ffffff?text=${p.title.replace(/ /g, '+')}`;
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/60 to-transparent z-10"></div>
             <div className="absolute bottom-0 p-6 z-20 text-white">
               <span className="text-xs bg-accent px-2 py-1 rounded-full">{p.category}</span>
               <h3 className="text-xl font-bold mt-2">{p.title}</h3>
@@ -257,8 +289,7 @@ const Contact = () => (
       <div className="grid md:grid-cols-2 gap-12">
         <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
           <div className="space-y-4">
-            <div className="flex items-center gap-4 text-gray-700 dark:text-gray-300"><MapPin className="text-accent" /> Jl. Sudirman No. 123, Jakarta, ID</div>
-            <div className="flex items-center gap-4 text-gray-700 dark:text-gray-300"><Phone className="text-accent" /> +62 21 1234 5678</div>
+            <div className="flex items-center gap-4 text-gray-700 dark:text-gray-300"><MapPin className="text-accent" /> Jl.Kenanga 2 No.11, Lubuklinggau . Sumsel, ID</div>
             <a href="https://wa.me/6282289467410" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 text-gray-700 dark:text-gray-300 hover:text-green-600 transition-colors">
               <MessageCircle className="text-green-500" /> 0822-8946-7410
             </a>
